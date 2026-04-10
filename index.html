@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Segmentation Intelligence — RFM & Clustering Analysis</title>
+    <meta name="description" content="Professional Customer Segmentation Dashboard based on E-Commerce RFM (Recency, Frequency, Monetary) and K-Means Clustering Analysis for 84 customers across 3 behavioral segments.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- ===== 1. HEADER BAR ===== -->
+        <header class="header-bar" id="dashboard-header">
+            <div class="header-bar__left">
+                <h1 class="header-bar__title">Customer Segmentation Intelligence</h1>
+                <p class="header-bar__subtitle">E-Commerce RFM Analysis · 84 Customers · 3 Segments</p>
+            </div>
+            <div class="header-bar__date">
+                Report Generated<br>
+                <span id="report-date"></span>
+            </div>
+        </header>
+
+        <!-- ===== 2. KPI SUMMARY ROW ===== -->
+        <div class="section">
+            <p class="section-label">Key Performance Indicators</p>
+            <div class="grid-row grid-row--4col">
+                <div class="kpi-card" id="kpi-total-customers">
+                    <div class="kpi-card__label">Total Customers</div>
+                    <div class="kpi-card__value">84</div>
+                    <div class="kpi-card__detail">Unique customer profiles identified</div>
+                </div>
+                <div class="kpi-card" id="kpi-total-segments">
+                    <div class="kpi-card__label">Total Segments</div>
+                    <div class="kpi-card__value">3</div>
+                    <div class="kpi-card__detail">K-Means behavioral clusters</div>
+                </div>
+                <div class="kpi-card" id="kpi-data-retention">
+                    <div class="kpi-card__label">Data Retention</div>
+                    <div class="kpi-card__value">84%</div>
+                    <div class="kpi-card__detail">87 of 103 rows after cleaning</div>
+                </div>
+                <div class="kpi-card" id="kpi-avg-monetary">
+                    <div class="kpi-card__label">Avg. Monetary Value</div>
+                    <div class="kpi-card__value">$1,605</div>
+                    <div class="kpi-card__detail">Per customer total spend</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ===== 3 & 4. CHARTS ROW ===== -->
+        <div class="section">
+            <div class="grid-row grid-row--2col">
+                <!-- 3. Segment Size Bar Chart -->
+                <div class="chart-panel" id="chart-bar-panel">
+                    <h2 class="chart-panel__title">Customer Distribution by Segment</h2>
+                    <div class="chart-panel__canvas-wrapper">
+                        <canvas id="barChart" height="320"></canvas>
+                    </div>
+                </div>
+
+                <!-- 4. Recency vs. Monetary Scatter Plot -->
+                <div class="chart-panel" id="chart-scatter-panel">
+                    <h2 class="chart-panel__title">Purchase Recency vs. Total Spend</h2>
+                    <div class="chart-panel__canvas-wrapper">
+                        <canvas id="scatterChart" height="320"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ===== 5. NORMALISED RFM HEATMAP ===== -->
+        <div class="section">
+            <div class="heatmap-section" id="heatmap-section">
+                <h2 class="heatmap-section__title">RFM Profile by Segment</h2>
+                <table class="heatmap-table" id="heatmap-table">
+                    <thead>
+                        <tr>
+                            <th>Segment</th>
+                            <th>Recency</th>
+                            <th>Frequency</th>
+                            <th>Monetary</th>
+                        </tr>
+                    </thead>
+                    <tbody id="heatmap-body">
+                        <!-- Filled by JS -->
+                    </tbody>
+                </table>
+                <div class="heatmap-legend">
+                    <span>Low</span>
+                    <div class="heatmap-legend__bar"></div>
+                    <span>High</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ===== 6. BUSINESS RECOMMENDATIONS ===== -->
+        <div class="section">
+            <p class="section-label">Strategic Actions by Segment</p>
+            <div class="grid-row grid-row--3col" id="rec-cards">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Data & Rendering Scripts -->
+    <script src="./data.js"></script>
+    <script src="./script.js"></script>
+</body>
+</html>
