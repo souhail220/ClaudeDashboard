@@ -10,7 +10,7 @@
     // ===== CONFIGURATION =====
     const API_KEY = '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';
     const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
-    const MODEL = 'openai/gpt-4o';
+    const MODEL = 'openai/gpt-oss-120b';
 
     // ===== BUILD SYSTEM PROMPT WITH DASHBOARD DATA =====
     function buildSystemPrompt() {
